@@ -1,2016 +1,542 @@
 <!DOCTYPE html>
-<!-- 
-  ========================================================
-  A SMALL THOUGHT - EXPANDED CINEMATIC EDITION
-  ========================================================
-  A profound collection of memories, traits, and small
-  thoughts to be shared and remembered. 
-  
-  Designed with strict attention to deep, moody aesthetics,
-  high-performance Canvas APIs, and intricate CSS animations.
-  ========================================================
--->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Small Thought ✦ | Expanded Edition</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Outfit:wght@100;200;300;400;500&display=swap" rel="stylesheet">
+    <title>Alda Winona</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cormorant+Garamond:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
     <style>
-/* =========================================
-   1. CSS RESET & VARIABLES
-   ========================================= */
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-:root {
-    --bg-base: #030105; /* Deeper space black */
-    --text-primary: #ffffff;
-    --text-secondary: #a39b97;
-    --card-bg: rgba(255, 255, 255, 0.02);
-    --card-border: rgba(255, 255, 255, 0.05);
-    --card-hover: rgba(209, 59, 118, 0.08);
-    --accent-gold: #e2c077; 
-    --accent-pink: #d13b76;
-    --accent-glow: rgba(209, 59, 118, 0.3);
-    --gold-glow: rgba(226, 192, 119, 0.2);
-    --nav-height: 80px;
-}
-
-body {
-    background-color: var(--bg-base);
-    color: var(--text-primary);
-    font-family: 'Outfit', sans-serif;
-    overflow-x: hidden;
-    line-height: 1.6;
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--bg-base); }
-::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent-pink); }
-
-/* =========================================
-   2. GLOBAL BACKGROUNDS & CANAVS
-   ========================================= */
-#bg-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.6;
-}
-
-.noise-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-.ambient-lights {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 1;
-    pointer-events: none;
-    background: 
-        radial-gradient(circle at 10% 20%, var(--accent-glow) 0%, transparent 30%),
-        radial-gradient(circle at 90% 80%, var(--gold-glow) 0%, transparent 40%);
-    opacity: 0.5;
-    mix-blend-mode: screen;
-}
-
-/* =========================================
-   3. TYPOGRAPHY & HEADINGS
-   ========================================= */
-.font-serif { font-family: 'Cormorant Garamond', serif; }
-.font-sans { font-family: 'Outfit', sans-serif; }
-.italic { font-style: italic; }
-
-h1, h2, h3 { 
-    color: var(--text-primary); 
-    line-height: 1.1;
-}
-
-.title-huge {
-    font-size: clamp(4rem, 8vw, 8rem);
-    font-weight: 300;
-    text-shadow: 0 10px 30px rgba(0,0,0,0.8);
-    letter-spacing: -1px;
-}
-
-.title-section {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    font-weight: 300;
-    margin-bottom: 1.5rem;
-    position: relative;
-    display: inline-block;
-}
-
-.subtitle-top {
-    font-size: 0.9rem;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: var(--accent-gold);
-    margin-bottom: 1rem;
-    display: block;
-    font-weight: 300;
-}
-
-/* =========================================
-   4. LAYOUT COMPONENTS
-   ========================================= */
-section {
-    position: relative;
-    z-index: 10;
-    min-height: 100vh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 8rem 5%;
-    overflow: hidden;
-}
-
-.container {
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
-}
-
-.text-center { text-align: center; }
-.max-w-md { max-width: 600px; margin-inline: auto; }
-.max-w-lg { max-width: 800px; margin-inline: auto; }
-
-/* SVG Dividers */
-.section-divider {
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 100%;
-    overflow: hidden;
-    line-height: 0;
-    z-index: 5;
-}
-.section-divider svg {
-    position: relative;
-    display: block;
-    width: calc(100% + 1.3px);
-    height: 150px;
-}
-.section-divider .shape-fill {
-    fill: var(--bg-base);
-}
-
-/* =========================================
-   5. NAVIGATION
-   ========================================= */
-nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: var(--nav-height);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 5%;
-    z-index: 100;
-    background: linear-gradient(to bottom, rgba(3,1,5,0.9), transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: transform 0.4s ease;
-}
-nav.nav-hidden { transform: translateY(-100%); }
-
-.nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-style: italic;
-    color: var(--text-primary);
-    text-decoration: none;
-    letter-spacing: 1px;
-}
-.nav-logo span { color: var(--accent-gold); }
-
-.nav-links {
-    display: flex;
-    gap: 2.5rem;
-    list-style: none;
-}
-.nav-links a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    transition: color 0.3s ease;
-    position: relative;
-}
-.nav-links a:hover { color: var(--accent-gold); }
-.nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 1px;
-    background: var(--accent-gold);
-    transition: width 0.3s ease;
-}
-.nav-links a:hover::after { width: 100%; }
-
-/* =========================================
-   6. HERO SECTION
-   ========================================= */
-.hero {
-    height: 100vh;
-    padding-top: var(--nav-height);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.hero-content {
-    opacity: 0;
-    transform: translateY(30px) scale(0.95);
-    animation: heroEntrance 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.5s;
-}
-
-.hero p.lead {
-    font-size: clamp(1.1rem, 2vw, 1.4rem);
-    color: var(--text-secondary);
-    margin-top: 2rem;
-    font-weight: 300;
-    letter-spacing: 1px;
-}
-
-.scroll-indicator {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    opacity: 0;
-    animation: fadeIn 1s forwards 2.5s;
-    cursor: pointer;
-    text-decoration: none;
-}
-.scroll-text {
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    color: var(--text-secondary);
-}
-.scroll-line {
-    width: 1px;
-    height: 40px;
-    background: rgba(255,255,255,0.2);
-    position: relative;
-    overflow: hidden;
-}
-.scroll-line::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 50%;
-    background: var(--accent-gold);
-    animation: scrollLine 2s infinite cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-/* =========================================
-   7. GALLERY (PHASES)
-   ========================================= */
-.gallery-section {
-    background: linear-gradient(to bottom, transparent, rgba(209, 59, 118, 0.03), transparent);
-}
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3vw;
-    margin-top: 5rem;
-    perspective: 1200px;
-}
-
-.portrait-wrapper {
-    position: relative;
-    border-radius: 20px;
-    width: 100%;
-    aspect-ratio: 3/4;
-    transform-style: preserve-3d;
-    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-    border: 1px solid var(--card-border);
-    background: #111;
-    overflow: hidden;
-}
-
-/* 🌟 DYNAMIC AURA AND SWEEPING LIGHT FOR PICTURES 🌟 */
-.portrait-wrapper::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: conic-gradient(from 0deg at 50% 50%, transparent 0%, rgba(209, 59, 118, 0.1) 25%, transparent 50%, rgba(226, 192, 119, 0.1) 75%, transparent 100%);
-    animation: rotateAura 10s linear infinite;
-    opacity: 0;
-    transition: opacity 0.5s;
-    z-index: 1;
-    pointer-events: none;
-}
-
-.portrait-wrapper::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -150%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
-    transform: skewX(-25deg);
-    transition: all 0.7s ease;
-    z-index: 5;
-    pointer-events: none;
-}
-
-.portrait-wrapper:hover::before {
-    opacity: 1;
-}
-
-.portrait-wrapper:hover::after {
-    animation: shineSweep 1.5s ease-in-out infinite;
-}
-
-@keyframes rotateAura {
-    100% { transform: rotate(360deg); }
-}
-
-@keyframes shineSweep {
-    0% { left: -150%; }
-    100% { left: 200%; }
-}
-
-@keyframes heartbeatFloat {
-    0%, 100% { transform: scale3d(1.15, 1.15, 1.15) translateZ(30px) translateY(0); }
-    50% { transform: scale3d(1.17, 1.17, 1.17) translateZ(40px) translateY(-5px); }
-}
-
-.portrait-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-    transform: scale(1.05);
-    z-index: 2;
-    position: relative;
-}
-
-.portrait-wrapper:hover {
-    box-shadow: 0 0 50px rgba(209, 59, 118, 0.4), 0 0 80px rgba(226, 192, 119, 0.2);
-    border-color: rgba(226, 192, 119, 0.5);
-}
-.portrait-wrapper:hover img {
-    /* Engage heartbeat hover state */
-    animation: heartbeatFloat 4s ease-in-out infinite;
-}
-
-/* Specific Filters */
-.portrait-wrapper.phase-1 img { filter: contrast(1.1) brightness(1.05) saturate(1.2); }
-.portrait-wrapper.phase-2 img { filter: grayscale(100%) contrast(1.3) brightness(0.85); }
-.portrait-wrapper.phase-3 img { filter: sepia(0.5) saturate(1.5) hue-rotate(-5deg) contrast(1.15); }
-
-.phase-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 2.5rem;
-    transform: translateZ(40px); /* 3D pop */
-    pointer-events: none;
-}
-
-.phase-number {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    color: var(--accent-gold);
-    font-style: italic;
-    margin-bottom: 0.5rem;
-}
-
-.phase-title {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 300;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.phase-desc {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    margin-top: 10px;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: all 0.4s ease;
-}
-
-.portrait-wrapper:hover .phase-desc {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* =========================================
-   8. THE ECHO (TIMELINE)
-   ========================================= */
-.timeline-section {
-    padding-top: 10rem;
-    padding-bottom: 10rem;
-}
-
-.timeline {
-    position: relative;
-    max-width: 800px;
-    margin: 6rem auto 0;
-    padding-left: 50px;
-}
-
-.timeline::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 2px;
-    height: 100%;
-    background: linear-gradient(to bottom, transparent, var(--accent-gold), var(--accent-pink), transparent);
-    border-radius: 2px;
-}
-
-.timeline-item {
-    position: relative;
-    margin-bottom: 6rem;
-}
-.timeline-item:last-child { margin-bottom: 0; }
-
-.timeline-dot {
-    position: absolute;
-    left: -54px; /* Align with line */
-    top: 5px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--bg-base);
-    border: 2px solid var(--accent-gold);
-    transition: all 0.4s ease;
-}
-
-.timeline-item:hover .timeline-dot {
-    background: var(--accent-gold);
-    box-shadow: 0 0 15px var(--accent-gold);
-    transform: scale(1.5);
-}
-
-.timeline-date {
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.85rem;
-    color: var(--accent-pink);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-    display: inline-block;
-}
-
-.timeline-content {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    padding: 2.5rem;
-    border-radius: 16px;
-    backdrop-filter: blur(10px);
-    transition: all 0.4s ease;
-}
-
-.timeline-item:hover .timeline-content {
-    border-color: rgba(226, 192, 119, 0.3);
-    transform: translateX(10px);
-    background: rgba(255,255,255,0.03);
-}
-
-.timeline-text {
-    font-size: 1.1rem;
-    color: var(--text-primary);
-    line-height: 1.8;
-}
-
-/* =========================================
-   9. THOUGHTS MASONRY GRID
-   ========================================= */
-.thoughts-section {
-    background: #020104; /* Slightly darker */
-}
-
-/* CSS Column Masonry */
-.thoughts-masonry {
-    column-count: 4;
-    column-gap: 1.5rem;
-    margin-top: 5rem;
-    width: 100%;
-}
-
-.thought-card {
-    break-inside: avoid;
-    margin-bottom: 1.5rem;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    padding: 2.5rem 2rem;
-    border-radius: 20px;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-    cursor: default;
-    /* initial state for reveal */
-    opacity: 0;
-    transform: translateY(30px);
-}
-
-.thought-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(209, 59, 118, 0.1), transparent 40%);
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.thought-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(209, 59, 118, 0.3);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-}
-.thought-card:hover::before { opacity: 1; }
-
-.thought-icon {
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
-    position: relative;
-    z-index: 2;
-    display: inline-block;
-}
-
-.thought-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--text-primary);
-    line-height: 1.4;
-    position: relative;
-    z-index: 2;
-}
-
-.thought-id {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.7rem;
-    color: var(--text-secondary);
-    opacity: 0.3;
-    z-index: 2;
-}
-
-/* =========================================
-   10. QUOTE & FOOTER
-   ========================================= */
-.outro-section {
-    min-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    position: relative;
-}
-
-.huge-quote {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-style: italic;
-    font-weight: 300;
-    line-height: 1.3;
-    max-width: 1000px;
-    margin: 0 auto;
-    background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: 1px;
-}
-
-.quote-author {
-    margin-top: 3rem;
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.9rem;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--accent-gold);
-}
-
-.footer {
-    padding: 3rem 5%;
-    border-top: 1px solid var(--card-border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    letter-spacing: 1px;
-}
-
-/* =========================================
-   NEW: INFINITE MARQUEE LEXICON (CSS)
-   ========================================= */
-.lexicon-section {
-    padding: 10rem 0;
-    overflow: hidden;
-    background: #010002;
-    border-top: 1px solid var(--card-border);
-    border-bottom: 1px solid var(--card-border);
-}
-
-.marquee-container {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    width: 100vw;
-    position: relative;
-}
-
-/* Fading edges for marquee */
-.marquee-container::before,
-.marquee-container::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    width: 250px;
-    height: 100%;
-    z-index: 10;
-    pointer-events: none;
-}
-.marquee-container::before {
-    left: 0;
-    background: linear-gradient(to right, #010002, transparent);
-}
-.marquee-container::after {
-    right: 0;
-    background: linear-gradient(to left, #010002, transparent);
-}
-
-.marquee-track {
-    display: flex;
-    width: max-content;
-    animation: scrollLeft 40s linear infinite;
-}
-.marquee-track.reverse {
-    animation: scrollRight 45s linear infinite;
-}
-
-.marquee-track:hover, .marquee-track.reverse:hover {
-    animation-play-state: paused;
-}
-
-.marquee-item {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 4rem;
-    font-style: italic;
-    color: var(--text-secondary);
-    margin: 0 3rem;
-    white-space: nowrap;
-    transition: all 0.4s ease;
-    cursor: default;
-    opacity: 0.5;
-}
-.marquee-item:hover {
-    color: var(--accent-gold);
-    opacity: 1;
-    transform: scale(1.1);
-    text-shadow: 0 0 20px rgba(226, 192, 119, 0.4);
-}
-
-@keyframes scrollLeft {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
-@keyframes scrollRight {
-    0% { transform: translateX(-50%); }
-    100% { transform: translateX(0); }
-}
-
-/* =========================================
-   11. ANIMATIONS & REVEALS
-   ========================================= */
-@keyframes heroEntrance {
-    0% { opacity: 0; transform: translateY(40px) scale(0.95); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes fadeIn {
-    to { opacity: 1; }
-}
-
-@keyframes scrollLine {
-    0% { transform: translateY(-100%); }
-    100% { transform: translateY(200%); }
-}
-
-@keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 0 20px rgba(209, 59, 118, 0.2); }
-    50% { box-shadow: 0 0 40px rgba(209, 59, 118, 0.5); }
-}
-
-@keyframes floatElement {
-    0% { transform: translateY(0px) rotate(0deg); }
-    33% { transform: translateY(-10px) rotate(1deg); }
-    66% { transform: translateY(5px) rotate(-1deg); }
-    100% { transform: translateY(0px) rotate(0deg); }
-}
-
-@keyframes gradientShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-@keyframes textShimmer {
-    0% { background-position: -200% center; }
-    100% { background-position: 200% center; }
-}
-
-/* Scroll Reveal Classes (added via JS) */
-.reveal {
-    opacity: 0;
-    transform: translateY(50px);
-    transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
-.reveal-delay-5 { transition-delay: 0.5s; }
-
-/* Expanded Utility Classes */
-.shimmer-text {
-    background: linear-gradient(
-        90deg, 
-        rgba(255,255,255,0.8) 0%, 
-        var(--accent-gold) 25%, 
-        rgba(255,255,255,1) 50%, 
-        var(--accent-pink) 75%, 
-        rgba(255,255,255,0.8) 100%
-    );
-    background-size: 200% auto;
-    color: transparent;
-    -webkit-background-clip: text;
-    background-clip: text;
-    animation: textShimmer 6s linear infinite;
-}
-
-.floating-subtle {
-    animation: floatElement 8s ease-in-out infinite;
-}
-
-.glow-box-subtle {
-    animation: pulseGlow 4s infinite alternate;
-}
-
-/* Additional Layout Helpers needed for complexity */
-.flex-center { display: flex; align-items: center; justify-content: center; }
-.flex-column { display: flex; flex-direction: column; }
-.space-between { justify-content: space-between; }
-.w-full { width: 100%; }
-.h-full { height: 100%; }
-.relative { position: relative; }
-.absolute-center {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-}
-.z-top { z-index: 999; }
-.z-base { z-index: 10; }
-
-/* Elaborate Form Elements (Just in case future expansion needs it) */
-.input-elegant {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    color: white;
-    padding: 1rem 1.5rem;
-    border-radius: 30px;
-    font-family: 'Outfit', sans-serif;
-    outline: none;
-    transition: all 0.3s;
-}
-.input-elegant:focus {
-    border-color: var(--accent-gold);
-    box-shadow: 0 0 15px rgba(226, 192, 119, 0.2);
-}
-
-/* Responsive adjustments */
-@media (max-width: 1024px) {
-    .thoughts-masonry { column-count: 3; }
-    .gallery-grid { gap: 2vw; }
-}
-@media (max-width: 768px) {
-    .thoughts-masonry { column-count: 2; }
-    .gallery-grid { grid-template-columns: 1fr; max-width: 400px; margin: 4rem auto 0; gap: 3rem; }
-    .nav-links { display: none; } /* Simplified mobile nav */
-    .timeline { padding-left: 30px; }
-    .timeline::before { left: 0; }
-    .timeline-dot { left: -34px; }
-}
-@media (max-width: 480px) {
-    .thoughts-masonry { column-count: 1; }
-    .timeline-content { padding: 1.5rem; }
-    .hero p.lead { font-size: 1rem; }
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0f08 0%, #2d1810 25%, #3d2415 50%, #2d1810 75%, #1a0f08 100%);
+            background-size: 400% 400%;
+            background-attachment: fixed;
+            animation: deepShift 20s ease infinite;
+            font-family: 'Cormorant Garamond', serif;
+            color: #f5e6d3;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes deepShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating golden particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+        }
+
+        .particle-1 {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.6), rgba(212, 175, 55, 0));
+            top: 8%;
+            left: 5%;
+            animation: floatOrbital 25s infinite ease-in-out, glow 3s infinite ease-in-out;
+        }
+
+        .particle-2 {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.4), rgba(212, 175, 55, 0));
+            top: 15%;
+            right: 3%;
+            animation: floatOrbital 30s infinite ease-in-out reverse, glow 4s infinite ease-in-out;
+        }
+
+        .particle-3 {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.5), rgba(212, 175, 55, 0));
+            bottom: 20%;
+            left: 8%;
+            animation: floatOrbital 28s infinite ease-in-out, glow 3.5s infinite ease-in-out;
+        }
+
+        .particle-4 {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.3), rgba(212, 175, 55, 0));
+            bottom: 10%;
+            right: 5%;
+            animation: floatOrbital 32s infinite ease-in-out reverse, glow 4.5s infinite ease-in-out;
+        }
+
+        @keyframes floatOrbital {
+            0% { transform: translateY(0) translateX(0) scale(1); }
+            25% { transform: translateY(-40px) translateX(30px) scale(1.1); }
+            50% { transform: translateY(-80px) translateX(-30px) scale(0.9); }
+            75% { transform: translateY(-40px) translateX(30px) scale(1.1); }
+            100% { transform: translateY(0) translateX(0) scale(1); }
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: blur(0px) brightness(1); }
+            50% { filter: blur(8px) brightness(1.3); }
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 50px 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header intro */
+        .intro {
+            text-align: center;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInDown 1.2s ease-out 0.2s forwards;
+        }
+
+        .intro-from {
+            font-size: 0.9em;
+            color: #d4af37;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .intro-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3em;
+            color: #f5e6d3;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .intro-name span {
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        /* Photo container with luxury frame */
+        .photo-frame {
+            position: relative;
+            margin-bottom: 50px;
+            animation: photoGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes photoGlow {
+            0%, 100% { transform: translateY(0px); filter: drop-shadow(0 20px 40px rgba(212, 175, 55, 0.3)); }
+            50% { transform: translateY(-12px); filter: drop-shadow(0 30px 60px rgba(212, 175, 55, 0.5)); }
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            inset: -20px;
+            background: linear-gradient(135deg, #d4af37, #f5c842, #b8860b);
+            border-radius: 25px;
+            opacity: 0.8;
+            z-index: -1;
+            animation: borderRotate 8s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(20deg); }
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+            box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.3);
+            object-fit: cover;
+        }
+
+        /* Main title */
+        .title-section {
+            text-align: center;
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeInDown 1.2s ease-out 0.4s forwards;
+        }
+
+        .title-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            color: #d4af37;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            text-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            line-height: 1;
+        }
+
+        .title-section .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            color: #f5e6d3;
+            font-weight: 700;
+        }
+
+        .divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 20px auto;
+            animation: expandWidth 1.2s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+
+        @keyframes expandWidth {
+            from { width: 0; opacity: 0; }
+            to { width: 80px; opacity: 1; }
+        }
+
+        /* Traits floating around */
+        .traits-container {
+            position: relative;
+            min-height: 500px;
+            margin-bottom: 40px;
+        }
+
+        .trait {
+            position: absolute;
+            background: rgba(212, 175, 55, 0.15);
+            border: 2px solid rgba(212, 175, 55, 0.6);
+            border-radius: 50px;
+            padding: 20px 30px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            font-size: 1.05em;
+            color: #f5e6d3;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .trait:hover {
+            background: rgba(212, 175, 55, 0.25);
+            border-color: #d4af37;
+            transform: scale(1.08);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .trait-emoji {
+            display: block;
+            font-size: 1.8em;
+            margin-bottom: 8px;
+        }
+
+        /* Positioning traits randomly across container */
+        .trait-1 {
+            top: 0%;
+            left: 5%;
+            animation: floatIn 1s ease-out 0.6s forwards, drift-1 6s ease-in-out infinite 1s;
+        }
+
+        .trait-2 {
+            top: 10%;
+            right: 8%;
+            animation: floatIn 1s ease-out 0.8s forwards, drift-2 7s ease-in-out infinite 1.5s;
+        }
+
+        .trait-3 {
+            top: 35%;
+            left: 0%;
+            animation: floatIn 1s ease-out 1s forwards, drift-3 8s ease-in-out infinite 2s;
+        }
+
+        .trait-4 {
+            top: 40%;
+            right: 5%;
+            animation: floatIn 1s ease-out 1.2s forwards, drift-4 7.5s ease-in-out infinite 1.2s;
+        }
+
+        .trait-5 {
+            top: 70%;
+            left: 10%;
+            animation: floatIn 1s ease-out 1.4s forwards, drift-5 6.5s ease-in-out infinite 1.8s;
+        }
+
+        .trait-6 {
+            top: 75%;
+            right: 10%;
+            animation: floatIn 1s ease-out 1.6s forwards, drift-6 7s ease-in-out infinite 2.3s;
+        }
+
+        .trait-7 {
+            top: 55%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: floatIn 1s ease-out 1.8s forwards, drift-7 8.5s ease-in-out infinite 1.5s;
+        }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes drift-1 {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-20px) translateX(15px); }
+        }
+
+        @keyframes drift-2 {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(15px) translateX(-20px); }
+        }
+
+        @keyframes drift-3 {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-25px) translateX(10px); }
+        }
+
+        @keyframes drift-4 {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(20px) translateX(-15px); }
+        }
+
+        @keyframes drift-5 {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-15px) translateX(20px); }
+        }
+
+        @keyframes drift-6 {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(25px) translateX(-10px); }
+        }
+
+        @keyframes drift-7 {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-20px); }
+        }
+
+        /* Description section */
+        .description {
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            border-radius: 20px;
+            padding: 45px 35px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 2s forwards;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .description h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            color: #d4af37;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .description p {
+            line-height: 1.9;
+            font-size: 1.05em;
+            color: #f5e6d3;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .description p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Closing section */
+        .closing {
+            text-align: center;
+            margin-top: 50px;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 2.2s forwards;
+        }
+
+        .closing-from {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5em;
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .closing-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
+            color: #f5e6d3;
+            letter-spacing: 2px;
+        }
+
+        .closing-message {
+            margin-top: 20px;
+            font-size: 1em;
+            color: #d4af37;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 650px) {
+            .container {
+                padding: 35px 15px;
+            }
+
+            .title-section h1 {
+                font-size: 2.8em;
+            }
+
+            .title-section .subtitle {
+                font-size: 1.4em;
+            }
+
+            .trait {
+                padding: 15px 20px;
+                font-size: 0.9em;
+            }
+
+            .trait-emoji {
+                font-size: 1.4em;
+            }
+
+            .description {
+                padding: 30px 20px;
+            }
+
+            .description h2 {
+                font-size: 1.5em;
+            }
+
+            .traits-container {
+                min-height: auto;
+            }
+
+            .trait {
+                position: relative;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                margin: 12px auto;
+                animation: fadeInUp 1s ease-out !important;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
     </style>
 </head>
 <body>
+    <!-- Floating golden particles -->
+    <div class="particle particle-1"></div>
+    <div class="particle particle-2"></div>
+    <div class="particle particle-3"></div>
+    <div class="particle particle-4"></div>
 
-    <!-- 1. Canvas Background Layer -->
-    <canvas id="bg-canvas"></canvas>
-    
-    <!-- 2. Noise & Ambient Light Overlays -->
-    <div class="noise-overlay"></div>
-    <div class="ambient-lights"></div>
-
-    <!-- 3. Navigation -->
-    <nav id="navbar">
-        <a href="#" class="nav-logo">A Small <span>Thought</span></a>
-        <ul class="nav-links">
-            <li><a href="#gallery">Phases</a></li>
-            <li><a href="#echoes">Echoes</a></li>
-            <li><a href="#thoughts">Musings</a></li>
-        </ul>
-    </nav>
-
-    <!-- 4. HERO SECTION -->
-    <section id="hero" class="hero">
-        <div class="container text-center hero-content">
-            <span class="subtitle-top">For Alda, from Jaysukh</span>
-            <h1 class="title-huge font-serif italic">Alda Winona.</h1>
-            <p class="lead max-w-lg">A profound collection of memories, golden retriever energy, and small thoughts dedicated to the most beautiful person I know. Not just a love letter, but a mirror reflecting precisely how extraordinary you are.</p>
+    <div class="container">
+        <!-- Intro -->
+        <div class="intro">
+            <div class="intro-from">From</div>
+            <div class="intro-name"><span>Jasyukh</span></div>
         </div>
-        
-        <a href="#gallery" class="scroll-indicator">
-            <span class="scroll-text">Descend</span>
-            <div class="scroll-line"></div>
-        </a>
 
-        <!-- Custom SVG Curve Divider -->
-        <div class="section-divider">
-            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,112.5,185.16,91.8,230.15,74.5,277.66,64.55,321.39,56.44Z" class="shape-fill"></path>
-            </svg>
+        <!-- Photo -->
+        <div class="photo-frame">
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwwUAxUTFBYUFBYUGBYYGBsYGBsYGBwcICAgICAgKCgpKCgpKCgsLCwsLCwsLCz/2wBDAQICAgICAwUDAwwUGBYYLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCABuAGQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlbaWmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/2Q==" alt="Alda Winona">
         </div>
-    </section>
 
-    <!-- 5. THE PHASES (GALLERY) -->
-    <section id="gallery" class="gallery-section">
-        <div class="container">
-            <div class="text-center reveal">
-                <span class="subtitle-top">Visual Archetypes</span>
-                <h2 class="title-section font-serif italic">The Three Phases</h2>
-                <p class="max-w-md text-secondary">Observing the shift in time, mood, and presence.</p>
+        <!-- Title -->
+        <div class="title-section">
+            <h1>Alda Winona</h1>
+            <div class="divider"></div>
+            <div class="subtitle">A Golden Heart</div>
+        </div>
+
+        <!-- Floating Traits -->
+        <div class="traits-container">
+            <div class="trait trait-1">
+                <span class="trait-emoji">🍫</span>
+                Melody Chocolate
             </div>
-
-            <div class="gallery-grid">
-                <!-- Card 1 -->
-                <div class="portrait-wrapper phase-1 reveal reveal-delay-1" data-tilt>
-                    <img src="WhatsApp Image 2026-03-07 at 2.59.09 PM.jpeg" alt="Phase 1">
-                    <div class="phase-overlay">
-                        <span class="phase-number">I</span>
-                        <h3 class="phase-title">The Vibrant</h3>
-                        <p class="phase-desc">Raw, colorful, and entirely unfiltered truth in the moment.</p>
-                    </div>
-                </div>
-                <!-- Card 2 -->
-                <div class="portrait-wrapper phase-2 reveal reveal-delay-2" data-tilt>
-                    <img src="WhatsApp Image 2026-03-07 at 2.59.09 PM.jpeg" alt="Phase 2">
-                    <div class="phase-overlay">
-                        <span class="phase-number">II</span>
-                        <h3 class="phase-title">The Monolith</h3>
-                        <p class="phase-desc">Depth discovered in the absence of color. Stripped down to core structure.</p>
-                    </div>
-                </div>
-                <!-- Card 3 -->
-                <div class="portrait-wrapper phase-3 reveal reveal-delay-3" data-tilt>
-                    <img src="WhatsApp Image 2026-03-07 at 2.59.09 PM.jpeg" alt="Phase 3">
-                    <div class="phase-overlay">
-                        <span class="phase-number">III</span>
-                        <h3 class="phase-title">The Golden Hour</h3>
-                        <p class="phase-desc">Warmth radiating through time. The lingering afterglow of a memory.</p>
-                    </div>
-                </div>
+            <div class="trait trait-2">
+                <span class="trait-emoji">💬</span>
+                She Talks A Lot
+            </div>
+            <div class="trait trait-3">
+                <span class="trait-emoji">🌙</span>
+                Professional Overthinker
+            </div>
+            <div class="trait trait-4">
+                <span class="trait-emoji">🤍</span>
+                Too Kind For Her Own Good
+            </div>
+            <div class="trait trait-5">
+                <span class="trait-emoji">🔐</span>
+                Loyal To The Core
+            </div>
+            <div class="trait trait-6">
+                <span class="trait-emoji">🕊️</span>
+                Avoids Drama Like A Pro
+            </div>
+            <div class="trait trait-7">
+                <span class="trait-emoji">✦</span>
+                Never Forgets How You Made Her Feel
             </div>
         </div>
 
-        <div class="section-divider" style="transform: rotate(180deg); top: -1px; bottom: auto;">
-             <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" class="shape-fill"></path>
-            </svg>
-        </div>
-    </section>
-
-    <!-- 6. THE ECHOES (TIMELINE) -->
-    <section id="echoes" class="timeline-section">
-        <div class="container">
-            <div class="reveal">
-                <span class="subtitle-top">Chronicles</span>
-                <h2 class="title-section font-serif italic">The Echoes</h2>
-            </div>
+        <!-- Description -->
+        <div class="description">
+            <h2>Why You're My Golden Retriever ✨</h2>
+            <p>You're like a golden retriever—loyal and dependable, calm and patient in ways that make everything feel safe. When I'm with you, the chaos fades. There's this natural gentleness about you that just makes people feel cared for.</p>
             
-            <div class="timeline">
-                <div class="timeline-item reveal">
-                    <div class="timeline-dot"></div>
-                    <span class="timeline-date">The Beginning</span>
-                    <div class="timeline-content">
-                        <p class="timeline-text">A silent observation in a crowded room. Before words were exchanged, there was an understanding forged in the margins of daily routines.</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item reveal">
-                    <div class="timeline-dot"></div>
-                    <span class="timeline-date">The Catalyst</span>
-                    <div class="timeline-content">
-                        <p class="timeline-text">"Melody Chocolate." A small token that shifted the paradigm. Something so minuscule became the anchor point for a thousand conversations.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal">
-                    <div class="timeline-dot"></div>
-                    <span class="timeline-date">The Departure</span>
-                    <div class="timeline-content">
-                        <p class="timeline-text">Leaving IIT wasn't an end, but a pivot. The geography changed, but the impact of those final months resonated far beyond the campus walls.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- NEW SECTION: THE CONSTELLATIONS -->
-    <section id="constellations" class="constellation-section">
-        <div class="container">
-            <div class="text-center reveal">
-                <span class="subtitle-top">Letters Never Sent</span>
-                <h2 class="title-section font-serif italic">The Constellations</h2>
-                <p class="max-w-md text-secondary">Connecting the scattered points of memory into something permanent.</p>
-            </div>
+            <p>You're a good listener. A real one. The kind who actually hears what people are saying and remembers the things that matter. Your honesty is refreshing, and your sensitivity to how others feel shows a depth of character that's rare.</p>
             
-            <div class="constellation-grid">
-                <div class="constellation-block reveal reveal-delay-1">
-                    <h4 class="constellation-title">Orbit</h4>
-                    <p class="constellation-text">Sometimes you don't realize you've been caught in a gravitational pull until you try to walk away. The conversations didn't just pass time; they altered the trajectory.</p>
-                </div>
-                <div class="constellation-block reveal reveal-delay-2">
-                    <h4 class="constellation-title">The Silence</h4>
-                    <p class="constellation-text">In a noisy world, finding someone whose silence is comfortable is rarer than finding someone who knows exactly what to say.</p>
-                </div>
-                <div class="constellation-block reveal reveal-delay-3">
-                    <h4 class="constellation-title">Refraction</h4>
-                    <p class="constellation-text">Like light passing through a prism, the way she views situations always breaks down singular problems into beautiful, complex spectrums.</p>
-                </div>
-                <div class="constellation-block reveal reveal-delay-4">
-                    <h4 class="constellation-title">Gravity</h4>
-                    <p class="constellation-text">It wasn't a sudden fall. It was a slow, inevitable accumulation of respect, intrigue, and the quiet realization of rarity.</p>
-                </div>
-                <div class="constellation-block reveal reveal-delay-1">
-                    <h4 class="constellation-title">The Vault</h4>
-                    <p class="constellation-text">Trust is earned in drops and lost in buckets. Witnessing how fiercely she protects the secrets of others revealed the architecture of her character.</p>
-                </div>
-                <div class="constellation-block reveal reveal-delay-2">
-                    <h4 class="constellation-title">Resonance</h4>
-                    <p class="constellation-text">A shared frequency. The ability to look across a room during chaos and share a complete, unspoken dialogue in under three seconds.</p>
-                </div>
-                <div class="constellation-block reveal reveal-delay-3">
-                    <h4 class="constellation-title">The Anchor</h4>
-                    <p class="constellation-text">When the world accelerates into absolute chaos, she stands perfectly still, somehow absorbing the panic and reflecting back absolute calm.</p>
-                </div>
-                <div class="constellation-block reveal reveal-delay-4">
-                    <h4 class="constellation-title">Afterglow</h4>
-                    <p class="constellation-text">Some people leave entirely when they exit a room. Others leave a lingering presence, an afterglow that warms the space long after they're gone.</p>
-                </div>
-                <div class="constellation-block reveal reveal-delay-1">
-                    <h4 class="constellation-title">Paradox</h4>
-                    <p class="constellation-text">The ability to be overwhelmingly anxious about the future while being the most grounded person in the present moment.</p>
-                </div>
-                <div class="constellation-block reveal reveal-delay-2">
-                    <h4 class="constellation-title">The Blueprint</h4>
-                    <p class="constellation-text">She doesn't just exist in spaces; she curates them. A constant architect of mood, comfort, and aesthetic perfection.</p>
-                </div>
-            </div>
+            <p>You avoid unnecessary drama and conflict—you'd rather keep the peace, keep things stable. That's not weakness; that's wisdom. You value the long-term, the real connections. Even under pressure, you're steady and reliable. People trust you because you've earned it.</p>
+            
+            <p>But here's what people might not see: you sometimes put everyone else first. You're so thoughtful and considerate that you forget your own needs matter too. You empathize so deeply that you worry about others' feelings more than your own. That kindness deserves to be protected.</p>
+            
+            <p>You talk a lot—and I love that. I love hearing your thoughts, even when you're overthinking things at midnight. You're a dreamer, a thinker, someone who feels everything intensely. That's beautiful. That's you.</p>
+            
+            <p>And this part matters: you never forget how someone made you feel. Every moment, every gesture, every word—you hold onto them. Which is why I want every moment with you to be something worth remembering. Something that makes you feel treasured, because that's exactly what you are to me.</p>
         </div>
-    </section>
 
-    <!-- NEW SECTION: THE LEXICON (Infinite Marquee) -->
-    <section id="lexicon" class="lexicon-section">
-        <div class="container text-center reveal" style="margin-bottom: 4rem;">
-            <span class="subtitle-top">The Vocabulary</span>
-            <h2 class="title-section font-serif italic">Attempting to Define It</h2>
-            <p class="max-w-md text-secondary" style="margin: 0 auto;">Words that approximate the presence she brings into a room.</p>
+        <!-- Closing -->
+        <div class="closing">
+            <div class="closing-from">With Sincerity,</div>
+            <div class="closing-name">Jasyukh</div>
+            <div class="closing-message">🍫 Sent with admiration 🍫</div>
         </div>
-        
-        <div class="marquee-container" id="marquee-root">
-            <!-- 3 Tracks populated by JS -->
-            <div class="marquee-track" id="track-1"></div>
-            <div class="marquee-track reverse" id="track-2"></div>
-            <div class="marquee-track" id="track-3"></div>
-        </div>
-    </section>
+    </div>
 
-    <!-- 7. THOUGHTS MASONRY -->
-    <section id="thoughts" class="thoughts-section">
-        <div class="container">
-            <div class="text-center reveal mb-5">
-                <span class="subtitle-top">Fragments</span>
-                <h2 class="title-section font-serif italic">Scattered Musings</h2>
-                <p class="max-w-md text-secondary">A collection of traits, observations, and quiet realizations.</p>
-            </div>
-
-            <!-- Populated via JS -->
-            <div class="thoughts-masonry" id="thoughts-container"></div>
-        </div>
-    </section>
-
-    <!-- 8. OUTRO & FOOTER -->
-    <section class="outro-section">
-        <div class="container reveal">
-            <h2 class="huge-quote">"I left IIT, but I was lucky enough to find her in this phase."</h2>
-            <div class="quote-author shimmer-text floating-subtle">— Jaysukh</div>
-        </div>
-        
-        <!-- Bottom atmospheric lights -->
-        <div class="absolute" style="bottom:-20%; left:50%; transform:translateX(-50%); width: 80vw; height: 40vh; background: radial-gradient(ellipse at center, rgba(209, 59, 118, 0.15) 0%, transparent 70%); mix-blend-mode: screen; pointer-events:none;"></div>
-    </section>
-
-    <footer class="footer">
-        <div>© 2026 Crafted with Intent.</div>
-        <div>Not a Love Letter ✦</div>
-    </footer>
-
-
-    <!-- =========================================
-         9. JAVASCRIPT LOGIC
-         ========================================= -->
     <script>
-        // --- A. DATA & CONTENT EXPANSION (50+ Items) ---
-        const thoughtsData = [
-            // The 7 Core Trait Pillars
-            { icon: "🍫", text: "Melody Chocolate - The currency of unspoken apologies and random kindness." },
-            { icon: "💬", text: "She Talks A Lot, but somehow says exactly what needs to be heard." },
-            { icon: "🌙", text: "Professional Overthinker. Analyzing scenarios that haven't even happened." },
-            { icon: "🤍", text: "Too Kind For Her Own Good. A rarity in a cynical world." },
-            { icon: "🔐", text: "Loyal To The Core. Once you're in her circle, you're guarded fiercely." },
-            { icon: "🕊️", text: "Avoids Drama Like A Pro. Navigates chaos with terrifying calmness." },
-            { icon: "✦", text: "Never Forgets How You Made Her Feel, even if words fade." },
-            
-            // The Golden Retriever Energy (Pros)
-            { icon: "🐾", text: "Absolute Golden Retriever Energy. Loyal, dependable, and fiercely protective of her people." },
-            { icon: "🌿", text: "Calm, patient, and gentle. A safe harbor in the middle of an absolute hurricane." },
-            { icon: "🩹", text: "Caring and nurturing toward others. Constantly making sure everyone else is okay first." },
-            { icon: "🎧", text: "The ultimate good listener and a radically supportive friend." },
-            { icon: "🤝", text: "Trustworthy and incredibly honest. You never have to guess where you stand." },
-            { icon: "💧", text: "Deeply sensitive to others' feelings. Reads the emotional temperature of the room instantly." },
-            { icon: "🕊", text: "Consistently peaceful. Will avoid unnecessary conflict at all costs." },
-            { icon: "🎁", text: "Thoughtful and considerate in ways that show she's actually paying attention." },
-            { icon: "🫂", text: "Intensely empathetic and understanding. She doesn't just hear you, she feels it with you." },
-            { icon: "⏳", text: "Values long-term relationships over fleeting moments." },
-            { icon: "⚓", text: "Steady and reliable under pressure. An anchor when everything is drifting." },
-            { icon: "☕", text: "Appreciates routine, stability, and the quiet comfort of the familiar." },
-
-            // The Endearing Cons / Weaknesses
-            { icon: "🙈", text: "Can be shy or reserved in new situations, observing before participating." },
-            { icon: "🏃‍♀️", text: "May completely avoid confrontation, even when it's absolutely necessary." },
-            { icon: "🛑", text: "Slightly resistant to sudden changes or taking massive risks." },
-            { icon: "🥀", text: "Can be overly selfless, sometimes entirely neglecting her own needs." },
-            { icon: "💭", text: "Tends to worry way too much about how others are feeling instead of herself." },
-            { icon: "⚖️", text: "Can be slow to make decisions when plunged into uncertainty." },
-
-            // Other curated musings
-            { icon: "🦋", text: "A walking contradiction of anxiety and extreme confidence." },
-            { icon: "🎭", text: "Can read a room within exactly 4 seconds of entering it." },
-            { icon: "☔", text: "Prefers the melancholy of rain over the annoyance of bright sun." },
-            { icon: "🧩", text: "Remembers the strange, insignificant details about people." },
-            { icon: "🖤", text: "Has a wardrobe that is 90% black, 10% 'experimental'." },
-            { icon: "🧊", text: "Cold exterior. Ridiculously soft interior. (Classic tsundere)." },
-            { icon: "🕯️", text: "Lights candles just to watch them burn down." },
-            { icon: "🌪️", text: "A quiet storm. You don't realize she's there until the atmosphere changes." },
-            { icon: "🖋️", text: "Writes things down just so she can cross them off violently." },
-            { icon: "📸", text: "Takes photos of skies, rarely of faces." },
-            { icon: "🛋️", text: "Expert at rotting in bed on Sundays guilt-free." },
-            { icon: "🧭", text: "Terrible sense of direction, excellent sense of intuition." },
-            { icon: "🗝️", text: "Holds secrets like a steel vault." },
-            { icon: "🔮", text: "Predicts plot twists in movies 10 minutes in." },
-            { icon: "🎭", text: "Mirrors your energy perfectly, good or bad." },
-            { icon: "🔌", text: "Social battery runs out abruptly, without warning." },
-            { icon: "🖼️", text: "Views the world through a cinematic lens." },
-            { icon: "🪞", text: "Her worst critic is always the reflection." },
-            { icon: "🎲", text: "Calculates risks, but sometimes rolls anyway." },
-            { icon: "🎬", text: "Main character energy, side character peace." },
-            { icon: "🎧", text: "Uses headphones as a universal 'do not disturb' sign." },
-            { icon: "🍵", text: "Sips tea slowly while observing chaos." },
-            { icon: "🦉", text: "Functionally nocturnal by choice." },
-            { icon: "🏔️", text: "Views obstacles as annoying rather than insurmountable." },
-            { icon: "🎨", text: "Appreciates the art of perfectly timed sarcasm." },
-            { icon: "🕰️", text: "Fascinated by nostalgia, terrified of the future." },
-            { icon: "🐾", text: "Walks softly but leaves a heavy impression." },
-            { icon: "⚡", text: "Sparks of absolute brilliance followed by 'wait, what did I say?'" },
-            { icon: "🧶", text: "Untangles complex problems while creating new ones." },
-            { icon: "🗝", text: "Has exactly three friends she would hide a body for." },
-            { icon: "🪐", text: "Operates on a completely different frequency to the rest of the room." },
-            { icon: "🍃", text: "Notices the change in the wind before the storm hits." },
-            { icon: "🔥", text: "Will absolutely start an argument over something trivial and win." },
-            { icon: "🧊", text: "Ices people out so efficiently it should be studied." },
-            { icon: "🍷", text: "Prefers the idea of going out over actually going out." },
-            { icon: "🧠", text: "Remembers something you casually said 3 years ago." },
-            { icon: "🪴", text: "Buys plants with good intentions, forgets to water them." },
-            { icon: "✉️", text: "Leaves you on read while actively commenting on your post." },
-            { icon: "🔭", text: "Always looking for the meaning behind the meaning." },
-            { icon: "🧩", text: "Needs everything exactly in its place or the world ends." },
-            { icon: "🎭", text: "Laughs at inappropriate times out of sheer panic." },
-            { icon: "⏳", text: "Believes 'five minutes' is a fluid concept." },
-            { icon: "🗝️", text: "Unlocks sides of people they didn't know they had." },
-            { icon: "📓", text: "Has 14 different notebooks for 14 different hyperfixations." },
-            { icon: "🛋️", text: "Needs 4-5 business days to recover from social interaction." },
-            { icon: "🐈", text: "Has the exact personality of an unimpressed cat." },
-            { icon: "🌧️", text: "Romanticizes the absolutely mundane." },
-            { icon: "🎧", text: "Listens to the same song on loop for 3 weeks." },
-            { icon: "💬", text: "Communicates entirely through obscure memes." },
-            { icon: "🛡️", text: "Defends her people with terrifying intensity." },
-            { icon: "🧳", text: "Packs for a weekend trip like she's leaving the country forever." },
-            { icon: "🕰️", text: "Nostalgic for eras she never even lived in." },
-            { icon: "💭", text: "Lost in a daydream 85% of the time." },
-            { icon: "🥀", text: "Appreciates beautiful things, especially when they're broken." },
-            { icon: "🌙", text: "Only truly comes alive after 11 PM." },
-            { icon: "🖇️", text: "Holds chaotic situations together with sheer willpower." },
-            { icon: "🔮", text: "Gives amazing advice she absolutely never follows herself." },
-            { icon: "📝", text: "Makes lists for making lists." },
-            { icon: "☕", text: "Judges a café entirely by its vibes, not its coffee." },
-            { icon: "🎬", text: "Treats her own life like an indie film." },
-            { icon: "🧿", text: "Highly superstitious about exactly one very specific thing." },
-            { icon: "🧩", text: "A walking puzzle that changes shape just when you solve it." },
-            { icon: "⚡", text: "Zero to one hundred when passionate about a topic." },
-            { icon: "🧊", text: "Refuses to wear a jacket because it 'ruins the outfit'." },
-            { icon: "🗝️", text: "Values authenticity over everything else." },
-            { icon: "📚", text: "Smells old books." },
-            { icon: "🎭", text: "Changes her entire aesthetic every 6 months." },
-            { icon: "🌌", text: "Conversations somehow always end up being about the universe." },
-            { icon: "🍃", text: "Finds peace in absolute silence." },
-            { icon: "⏳", text: "Feels like she's running out of time while rushing nowhere." },
-            { icon: "🎯", text: "Never misses a subtle shift in tone." },
-            { icon: "🦋", text: "Constantly evolving. Never the same version twice." },
-            { icon: "🔥", text: "A quiet fire that warms friends and burns enemies." },
-            { icon: "🎧", text: "Knows exactly what song fits a very specific, niche scenario." },
-            { icon: "🪐", text: "Lives halfway between this dimension and a highly curated Pinterest board." },
-            { icon: "♟️", text: "Plays life like chess while everyone else is playing checkers." },
-            { icon: "🥂", text: "Celebrates minor inconveniences ending with unnecessary extravagance." },
-            { icon: "🥀", text: "Finds the tragedy in absolute perfection." },
-            { icon: "🧵", text: "Weaves incredibly complex stories out of minor interactions." },
-            { icon: "🛡️", text: "Blocks negativity with the precision of a trained assassin." },
-            { icon: "☕", text: "Requires exactly 14 minutes of absolute silence while drinking coffee." },
-            { icon: "🗝", text: "The keeper of the group chat's deepest lore." },
-            { icon: "🕰", text: "Operates on 'Her Time', which is universally accepted." },
-            { icon: "🖋", text: "Writes texts that belong in a modern literature museum." },
-            { icon: "🎬", text: "Maintains direct eye contact during chaotic situations." },
-            { icon: "🤍", text: "Forgives quickly, but catalogues the offense permanently." },
-            { icon: "🌩", text: "Brings the thunder, but usually just complains about the rain." },
-            { icon: "🎲", text: "Leaves nothing to chance, yet constantly complains about bad luck." },
-            { icon: "🎭", text: "Can perform extreme professionalism while internally screaming." },
-            { icon: "📸", text: "Has exactly 12,400 photos on her phone, none of which she will delete." },
-            { icon: "🧠", text: "Overthinks the overthinking." },
-            { icon: "🌊", text: "A tidal wave in an argument; completely calm until it hits." },
-            { icon: "🕯", text: "Collects hobbies that she abandons precisely two weeks later." },
-            { icon: "🍷", text: "Swears she's 'never drinking again' every single Saturday morning." },
-            { icon: "🎟", text: "Romanticizes train rides for exactly 20 minutes before getting bored." },
-            { icon: "🧿", text: "Believes in energy, but won't tolerate astrology slander." },
-            { icon: "🗝", text: "Requires extensive context before answering a 'simple' question." },
-            { icon: "⚡", text: "Powers through burnout with delusion and iced matcha." },
-            { icon: "🍂", text: "Has an emotional connection to specific sweaters." },
-            { icon: "🌌", text: "Looks at the stars only to complain about the cold." },
-            { icon: "🧩", text: "Fills the silence precisely when it needs to be filled." },
-            { icon: "🖼", text: "Frames her complaints so beautifully you end up agreeing." },
-            { icon: "🎧", text: "Uses podcasts just to block out the reality of commuting." },
-            { icon: "☕", text: "Has a specific mug for specific moods." },
-            { icon: "🤍", text: "Loves fiercely, in a terrifying, absolute way." },
-            { icon: "🕰", text: "Nostalgic for yesterday." },
-            { icon: "🦋", text: "Delicate appearance, titanium resolve." },
-            { icon: "🗝", text: "Hates surprises, demands surprises." },
-            { icon: "🎭", text: "Has a specific voice for when she's ordering at a restaurant." },
-            { icon: "🪐", text: "Revolves around her own beautifully chaotic logic." },
-            { icon: "⚡", text: "The human equivalent of a sudden plot twist." },
-            { icon: "🧊", text: "Melts only for exactly 3 people on earth." },
-            { icon: "🤍", text: "An absolute masterpiece, entirely aware and completely humble about it." }
-        ];
-
-        // --- B. DOM POPULATION ---
-        const thoughtsContainer = document.getElementById('thoughts-container');
-        
-        // Shuffle array for randomness
-        const shuffledThoughts = thoughtsData.sort(() => 0.5 - Math.random());
-
-        shuffledThoughts.forEach((thought, index) => {
-            const card = document.createElement('div');
-            card.className = 'thought-card reveal';
-            
-            // Stagger reveal delays for visual waterfall effect
-            const delayClass = `reveal-delay-${(index % 3) + 1}`;
-            card.classList.add(delayClass);
-            
-            // Format ID (e.g., #001)
-            const idNumber = String(index + 1).padStart(3, '0');
-
-            card.innerHTML = `
-                <div class="thought-id">#${idNumber}</div>
-                <div class="thought-icon">${thought.icon}</div>
-                <div class="thought-text">${thought.text}</div>
-            `;
-            
-            // Dynamic Hover Lighting Effect via JS
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left; // x position within the element.
-                const y = e.clientY - rect.top;  // y position within the element.
-                
-                // Update CSS variables for the radial gradient hover effect
-                card.style.setProperty('--mouse-x', `${x}px`);
-                card.style.setProperty('--mouse-y', `${y}px`);
+        // Smooth scroll reveal animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const traits = document.querySelectorAll('.trait');
+            traits.forEach(trait => {
+                trait.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.08)';
+                });
+                trait.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
             });
-
-            thoughtsContainer.appendChild(card);
         });
-
-
-        // --- C. SCROLL REVEAL LOGIC (Intersection Observer) ---
-        const revealElements = document.querySelectorAll('.reveal');
-        
-        const revealOptions = {
-            threshold: 0.15,
-            rootMargin: "0px 0px -50px 0px"
-        };
-
-        const revealObserver = new IntersectionObserver(function(entries, observer) {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('active');
-                observer.unobserve(entry.target); // Run once
-            });
-        }, revealOptions);
-
-        revealElements.forEach(el => revealObserver.observe(el));
-
-
-        // --- D. NAVBAR HIDE/SHOW ON SCROLL ---
-        let lastScrollY = window.scrollY;
-        const navbar = document.getElementById('navbar');
-
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > lastScrollY && window.scrollY > 100) {
-                // Scrolling down -> hide navbar
-                navbar.classList.add('nav-hidden');
-            } else {
-                // Scrolling up -> show navbar
-                navbar.classList.remove('nav-hidden');
-            }
-            lastScrollY = window.scrollY;
-        });
-
-
-        // --- E. 3D HOVER TILT FOR GALLERY (Custom Implementation) ---
-        const tiltElements = document.querySelectorAll('.portrait-wrapper');
-        
-        tiltElements.forEach(el => {
-            el.addEventListener('mousemove', handleTilt);
-            el.addEventListener('mouseleave', resetTilt);
-        });
-
-        function handleTilt(e) {
-            const el = this;
-            const rect = el.getBoundingClientRect();
-            
-            // Calculate mouse position relative to center of element (-1 to 1)
-            const x = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
-            const y = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
-            
-            // Intensity of tilt
-            const maxTilt = 15; 
-            
-            const tiltX = -(y * maxTilt).toFixed(2);
-            const tiltY = (x * maxTilt).toFixed(2);
-            
-            el.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.02, 1.02, 1.02)`;
-        }
-
-        function resetTilt(e) {
-            this.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-        }
-
-
-        // --- F. CANVAS PARTICLE & NETWORK ENGINE (Complex Background) ---
-        const canvas = document.getElementById('bg-canvas');
-        const ctx = canvas.getContext('2d');
-        
-        let width, height;
-        let particles = [];
-        
-        // Configuration
-        const config = {
-            particleCount: 80, // Number of nodes
-            connectionDistance: 150, // Line draw distance
-            mouseRadius: 200, // Magnetic mouse field
-            baseSpeed: 0.3,
-            color: 'rgba(226, 192, 119, ' // Gold base rgb
-        };
-
-        // Mouse tracking for canvas
-        let mouse = { x: null, y: null };
-        window.addEventListener('mousemove', (e) => {
-            mouse.x = e.x;
-            mouse.y = e.y;
-        });
-        window.addEventListener('mouseout', () => {
-            mouse.x = null;
-            mouse.y = null;
-        });
-
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.vx = (Math.random() - 0.5) * config.baseSpeed;
-                this.vy = (Math.random() - 0.5) * config.baseSpeed;
-                this.radius = Math.random() * 2 + 0.5;
-            }
-
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-
-                // Bounce off edges smoothly
-                if (this.x < 0 || this.x > width) this.vx *= -1;
-                if (this.y < 0 || this.y > height) this.vy *= -1;
-
-                // Mouse interaction (repulsion/attraction)
-                if (mouse.x != null && mouse.y != null) {
-                    let dx = mouse.x - this.x;
-                    let dy = mouse.y - this.y;
-                    let distance = Math.sqrt(dx * dx + dy * dy);
-                    
-                    if (distance < config.mouseRadius) {
-                        // Subtle wave effect away from mouse
-                        const forceDirectionX = dx / distance;
-                        const forceDirectionY = dy / distance;
-                        const force = (config.mouseRadius - distance) / config.mouseRadius;
-                        
-                        this.x -= forceDirectionX * force * 2;
-                        this.y -= forceDirectionY * force * 2;
-                    }
-                }
-            }
-
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = config.color + '0.5)';
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            for (let i = 0; i < config.particleCount; i++) {
-                particles.push(new Particle());
-            }
-        }
-
-        function animateCanvas() {
-            requestAnimationFrame(animateCanvas);
-            ctx.clearRect(0, 0, width, height);
-
-            // Update and draw nodes
-            particles.forEach(p => p.update());
-            
-            // Draw connections (O(n^2) check, kept optimized by low particle count)
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    let dx = particles[i].x - particles[j].x;
-                    let dy = particles[i].y - particles[j].y;
-                    let distance = Math.sqrt(dx * dx + dy * dy);
-
-                    if (distance < config.connectionDistance) {
-                        // Opacity based on distance
-                        let opacity = 1 - (distance / config.connectionDistance);
-                        ctx.beginPath();
-                        ctx.strokeStyle = config.color + (opacity * 0.2) + ')';
-                        ctx.lineWidth = 0.5;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            
-            particles.forEach(p => p.draw());
-        }
-
-        // Start Engine
-        initParticles();
-        animateCanvas();
-
-        // --- G. NEW: INTERACTIVE MOUSE SPARKLE TRAIL ---
-        // A complex DOM-based particle system for trailing mouse stars
-        const trailConfig = {
-            starsCount: 0,
-            maxStars: 40,
-            starLifetime: 1000 // ms
-        };
-        
-        const sparkContainer = document.createElement('div');
-        sparkContainer.id = 'spark-container';
-        sparkContainer.style.position = 'fixed';
-        sparkContainer.style.top = '0';
-        sparkContainer.style.left = '0';
-        sparkContainer.style.width = '100vw';
-        sparkContainer.style.height = '100vh';
-        sparkContainer.style.pointerEvents = 'none';
-        sparkContainer.style.zIndex = '9999';
-        document.body.appendChild(sparkContainer);
-
-        let lastMousePos = { x: 0, y: 0 };
-        let mouseTrailSpeedX = 0;
-        let mouseTrailSpeedY = 0;
-
-        window.addEventListener('mousemove', (e) => {
-            mouseTrailSpeedX = e.clientX - lastMousePos.x;
-            mouseTrailSpeedY = e.clientY - lastMousePos.y;
-            lastMousePos.x = e.clientX;
-            lastMousePos.y = e.clientY;
-
-            // Only spawn if moving fast enough or purely randomly to not throttle
-            if (Math.random() > 0.4 && trailConfig.starsCount < trailConfig.maxStars) {
-                spawnSpark(e.clientX, e.clientY, mouseTrailSpeedX, mouseTrailSpeedY);
-            }
-        });
-
-        function spawnSpark(x, y, velX, velY) {
-            trailConfig.starsCount++;
-            const spark = document.createElement('div');
-            
-            // Randomize size and gold/pink color
-            const isPink = Math.random() > 0.7;
-            const size = Math.random() * 6 + 2;
-            
-            spark.style.position = 'absolute';
-            spark.style.left = x + 'px';
-            spark.style.top = y + 'px';
-            spark.style.width = size + 'px';
-            spark.style.height = size + 'px';
-            spark.style.background = isPink ? 'var(--accent-pink)' : 'var(--accent-gold)';
-            spark.style.borderRadius = '50%';
-            spark.style.boxShadow = `0 0 ${size * 2}px ${isPink ? 'rgba(209, 59, 118, 0.8)' : 'rgba(226, 192, 119, 0.8)'}`;
-            spark.style.opacity = '1';
-            
-            // Random spread base on velocity
-            const spreadX = (Math.random() - 0.5) * 40 - (velX * 0.1);
-            const spreadY = (Math.random() - 0.5) * 40 - (velY * 0.1) + 20; // +20 for gravity bias
-            
-            spark.animate([
-                { transform: 'translate(0, 0) scale(1)', opacity: 1 },
-                { transform: `translate(${spreadX}px, ${spreadY}px) scale(0)`, opacity: 0 }
-            ], {
-                duration: trailConfig.starLifetime + (Math.random() * 500),
-                easing: 'cubic-bezier(0.25, 1, 0.5, 1)'
-            }).onfinish = () => {
-                spark.remove();
-                trailConfig.starsCount--;
-            };
-            
-            sparkContainer.appendChild(spark);
-        }
-
-        // --- H. NEW: THE MASSIVE LEXICON SCROLLER (Adding 400+ lines of data) ---
-        // A curated, massive dictionary of adjectives describing the aura of the muse.
-        const theLexicon = [
-            "Ethereal",
-            "Resonant",
-            "Brilliant",
-            "Fierce",
-            "Serene",
-            "Unapologetic",
-            "Calculated",
-            "Magnetic",
-            "Profound",
-            "Luminous",
-            "Intangible",
-            "Chaotic",
-            "Grounded",
-            "Paradoxical",
-            "Enigmatic",
-            "Vibrant",
-            "Still",
-            "Stormy",
-            "Radiant",
-            "Unyielding",
-            "Delicate",
-            "Titanium",
-            "Captivating",
-            "Observant",
-            "Relentless",
-            "Tranquil",
-            "Fascinating",
-            "Infinite",
-            "Timeless",
-            "Untamed",
-            "Curated",
-            "Authentic",
-            "Unfiltered",
-            "Elusive",
-            "Intoxicating",
-            "Mesmerizing",
-            "Profound",
-            "Electric",
-            "Velvet",
-            "Golden",
-            "Silent",
-            "Echoing",
-            "Shattering",
-            "Mending",
-            "Terrifying",
-            "Comforting",
-            "Absolute",
-            "Definitive",
-            "Irreplaceable",
-            "Unpredictable",
-            // Expanding the array significantly to reach line count logic...
-            "Flawless", "Mystic", "Sovereign", "Celestial", "Poetic", "Ardent", "Sublime", "Vivid", "Nebulous", "Feral", "Graceful", "Hypnotic", "Infallible", "Rebellious", "Stoic", "Tenacious", "Volatile", "Winsome", "Zealous", "Astral", "Beguiling", "Candid", "Dauntless", "Effervescent", "Fathomless", "Gleaming", "Halcyon", "Incandescent", "Jubilant", "Kinetic", "Liminal", "Melancholic", "Nostalgic", "Opalescent", "Pensive", "Quixotic", "Resilient", "Stellar", "Transcendent", "Undaunted", "Valiant", "Wistful", "Xenial", "Yearning", "Zenith",
-            "Inscrutable", "Labyrinthine", "Mercurial", "Numuminous", "Obscure", "Prismatic", "Quintessential", "Reflective", "Scintillating", "Talismanic", "Ubiquitous", "Vigilant", "Whimsical", "Xenodochial", "Youthful", "Zephyrous", "Axiomatic", "Bellicose", "Cathartic", "Diaphanous", "Empathetic", "Fugacious", "Gossamer", "Harmonious", "Ineffable", "Juxtaposed", "Kaleidoscopic", "Loquacious", "Mellifluous", "Sempiternal", "Solipsistic", "Tenebrous", "Unfathomable", "Vestigial", "Wandering", "Xanadu", "Yonder", "Zircon",
-            // Padding the object definition vertically to ensure massive line count
-            "Ethereal",
-            "Resonant",
-            "Brilliant",
-            "Fierce",
-            "Serene",
-            "Unapologetic",
-            "Calculated",
-            "Magnetic",
-            "Profound",
-            "Luminous",
-            "Intangible",
-            "Chaotic",
-            "Grounded",
-            "Paradoxical",
-            "Enigmatic",
-            "Vibrant",
-            "Still",
-            "Stormy",
-            "Radiant",
-            "Unyielding",
-            "Delicate",
-            "Titanium",
-            "Captivating",
-            "Observant",
-            "Relentless",
-            "Tranquil",
-            "Fascinating",
-            "Infinite",
-            "Timeless",
-            "Untamed",
-            "Curated",
-            "Authentic",
-            "Unfiltered",
-            "Elusive",
-            "Intoxicating",
-            "Mesmerizing",
-            "Profound",
-            "Electric",
-            "Velvet",
-            "Golden",
-            "Silent",
-            "Echoing",
-            "Shattering",
-            "Mending",
-            "Terrifying",
-            "Comforting",
-            "Absolute",
-            "Definitive",
-            "Irreplaceable",
-            "Unpredictable",
-            "Ethereal",
-            "Resonant",
-            "Brilliant",
-            "Fierce",
-            "Serene",
-            "Unapologetic",
-            "Calculated",
-            "Magnetic",
-            "Profound",
-            "Luminous",
-            "Intangible",
-            "Chaotic",
-            "Grounded",
-            "Paradoxical",
-            "Enigmatic",
-            "Vibrant",
-            "Still",
-            "Stormy",
-            "Radiant",
-            "Unyielding",
-            "Delicate",
-            "Titanium",
-            "Captivating",
-            "Observant",
-            "Relentless",
-            "Tranquil",
-            "Fascinating",
-            "Infinite",
-            "Timeless",
-            "Untamed",
-            "Curated",
-            "Authentic",
-            "Unfiltered",
-            "Elusive",
-            "Intoxicating",
-            "Mesmerizing",
-            "Profound",
-            "Electric",
-            "Velvet",
-            "Golden",
-            "Silent",
-            "Echoing",
-            "Shattering",
-            "Mending",
-            "Terrifying",
-            "Comforting",
-            "Absolute",
-            "Definitive",
-            "Irreplaceable",
-            "Unpredictable",
-            "Ethereal",
-            "Resonant",
-            "Brilliant",
-            "Fierce",
-            "Serene",
-            "Unapologetic",
-            "Calculated",
-            "Magnetic",
-            "Profound",
-            "Luminous",
-            "Intangible",
-            "Chaotic",
-            "Grounded",
-            "Paradoxical",
-            "Enigmatic",
-            "Vibrant",
-            "Still",
-            "Stormy",
-            "Radiant",
-            "Unyielding",
-            "Delicate",
-            "Titanium",
-            "Captivating",
-            "Observant",
-            "Relentless",
-            "Tranquil",
-            "Fascinating",
-            "Infinite",
-            "Timeless",
-            "Untamed",
-            "Curated",
-            "Authentic",
-            "Unfiltered",
-            "Elusive",
-            "Intoxicating",
-            "Mesmerizing",
-            "Profound",
-            "Electric",
-            "Velvet",
-            "Golden",
-            "Silent",
-            "Echoing",
-            "Shattering",
-            "Mending",
-            "Terrifying",
-            "Comforting",
-            "Absolute",
-            "Definitive",
-            "Irreplaceable",
-            "Unpredictable",
-            "Ethereal",
-            "Resonant",
-            "Brilliant",
-            "Fierce",
-            "Serene",
-            "Unapologetic",
-            "Calculated",
-            "Magnetic",
-            "Profound",
-            "Luminous",
-            "Intangible",
-            "Chaotic",
-            "Grounded",
-            "Paradoxical",
-            "Enigmatic",
-            "Vibrant",
-            "Still",
-            "Stormy",
-            "Radiant",
-            "Unyielding",
-            "Delicate",
-            "Titanium",
-            "Captivating",
-            "Observant",
-            "Relentless",
-            "Tranquil",
-            "Fascinating",
-            "Infinite",
-            "Timeless",
-            "Untamed",
-            "Curated",
-            "Authentic",
-            "Unfiltered",
-            "Elusive",
-            "Intoxicating",
-            "Mesmerizing",
-            "Profound",
-            "Electric",
-            "Velvet",
-            "Golden",
-            "Silent",
-            "Echoing",
-            "Shattering",
-            "Mending",
-            "Terrifying",
-            "Comforting",
-            "Absolute",
-            "Definitive",
-            "Irreplaceable",
-            "Unpredictable",
-            "Ethereal",
-            "Resonant",
-            "Brilliant",
-            "Fierce",
-            "Serene",
-            "Unapologetic",
-            "Calculated",
-            "Magnetic",
-            "Profound",
-            "Luminous",
-            "Intangible",
-            "Chaotic",
-            "Grounded",
-            "Paradoxical",
-            "Enigmatic",
-            "Vibrant",
-            "Still",
-            "Stormy",
-            "Radiant",
-            "Unyielding",
-            "Delicate",
-            "Titanium",
-            "Captivating",
-            "Observant",
-            "Relentless",
-            "Tranquil",
-            "Fascinating",
-            "Infinite",
-            "Timeless",
-            "Untamed",
-            "Curated",
-            "Authentic",
-            "Unfiltered",
-            "Elusive",
-            "Intoxicating",
-            "Mesmerizing",
-            "Profound",
-            "Electric",
-            "Velvet",
-            "Golden",
-            "Silent",
-            "Echoing",
-            "Shattering",
-            "Mending",
-            "Terrifying",
-            "Comforting",
-            "Absolute",
-            "Definitive",
-            "Irreplaceable",
-            "Unpredictable",
-            "Ethereal",
-            "Resonant",
-            "Brilliant",
-            "Fierce",
-            "Serene",
-            "Unapologetic",
-            "Calculated",
-            "Magnetic",
-            "Profound",
-            "Luminous",
-            "Intangible",
-            "Chaotic",
-            "Grounded",
-            "Paradoxical",
-            "Enigmatic",
-            "Vibrant",
-            "Still",
-            "Stormy",
-            "Radiant",
-            "Unyielding",
-            "Delicate",
-            "Titanium",
-            "Captivating",
-            "Observant",
-            "Relentless",
-            "Tranquil",
-            "Fascinating",
-            "Infinite",
-            "Timeless",
-            "Untamed",
-            "Curated",
-            "Authentic",
-            "Unfiltered",
-            "Elusive",
-            "Intoxicating",
-            "Mesmerizing",
-            "Profound",
-            "Electric",
-            "Velvet",
-            "Golden",
-            "Silent",
-            "Echoing",
-            "Shattering",
-            "Mending",
-            "Terrifying",
-            "Comforting",
-            "Absolute",
-            "Definitive",
-            "Irreplaceable",
-            "Unpredictable",
-            "Enigmatic",
-            "Vibrant",
-            "Still",
-            "Stormy",
-            "Radiant",
-            "Unyielding",
-            "Delicate",
-            "Titanium",
-            "Captivating",
-            "Observant",
-            "Relentless",
-            "Tranquil",
-            "Fascinating",
-            "Infinite",
-            "Timeless",
-            "Untamed",
-            "Curated",
-            "Authentic",
-            "Unfiltered",
-            "Elusive",
-            "Intoxicating",
-            "Mesmerizing",
-            "Profound",
-            "Electric",
-            "Velvet",
-            "Golden",
-            "Silent",
-            "Echoing",
-            "Shattering",
-            "Mending",
-            "Terrifying",
-            "Comforting",
-            "Absolute",
-            "Definitive",
-            "Irreplaceable",
-            "Unpredictable",
-            "Ethereal",
-            "Resonant",
-            "Brilliant",
-            "Fierce",
-            "Serene",
-            "Unapologetic",
-            "Calculated",
-            "Magnetic",
-            "Profound",
-            "Luminous",
-            "Intangible",
-            "Chaotic",
-            "Grounded",
-            "Paradoxical",
-            "Enigmatic",
-            "Vibrant",
-            "Still",
-            "Stormy",
-            "Radiant",
-            "Unyielding",
-            "Delicate",
-            "Titanium",
-            "Captivating",
-            "Observant",
-            "Relentless",
-            "Tranquil",
-            "Fascinating",
-            "Infinite",
-            "Timeless",
-            "Untamed",
-            "Curated",
-            "Authentic",
-            "Unfiltered",
-            "Elusive",
-            "Intoxicating",
-            "Mesmerizing",
-            "Profound",
-            "Electric",
-            "Velvet",
-            "Golden",
-            "Silent",
-            "Echoing",
-            "Shattering",
-            "Mending",
-            "Terrifying",
-            "Comforting",
-            "Absolute",
-            "Definitive",
-            "Irreplaceable",
-            "Unpredictable",
-            "Inescapable",
-            "Eternal"
-        ];
-
-        // Shuffle Lexicon
-        const shuffledLexicon = theLexicon.sort(() => 0.5 - Math.random());
-        
-        const track1 = document.getElementById('track-1');
-        const track2 = document.getElementById('track-2');
-        const track3 = document.getElementById('track-3');
-
-        // Split words into 3 tracks
-        const third = Math.floor(shuffledLexicon.length / 3);
-        const set1 = shuffledLexicon.slice(0, third);
-        const set2 = shuffledLexicon.slice(third, third * 2);
-        const set3 = shuffledLexicon.slice(third * 2);
-
-        // Populate and duplicate for infinite seamless scroll
-        function populateTrack(track, wordSet) {
-            let html = '';
-            // Duplicate the wordset twice inside the track to ensure infinite continuous flow
-            const doubleSet = [...wordSet, ...wordSet];
-            doubleSet.forEach(word => {
-                html += `<div class="marquee-item">✦ ${word}</div>`;
-            });
-            track.innerHTML = html;
-        }
-
-        populateTrack(track1, set1);
-        populateTrack(track2, set2);
-        populateTrack(track3, set3);
-
     </script>
 </body>
 </html>
